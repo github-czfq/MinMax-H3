@@ -18,10 +18,10 @@ H3 Studio 是一个本地视频生成工作台，便携包已经整合桌面程�
 
 - `H3-Studio-Portable-x64.zip.001`
 - `H3-Studio-Portable-x64.zip.002`
-- `合并分卷并校验.cmd`
+- `Merge-Parts-and-Verify.cmd`
 - Release 中的 `SHA256SUMS.txt`
 
-然后双击 `合并分卷并校验.cmd`。脚本会检查两个分卷、合并出 `H3-Studio-Portable-x64.zip` 并核对 SHA256。校验通过后，右键 ZIP 选择“全部解压”，或使用 7-Zip 解压。**不要分别解压 `.001` 和 `.002`，不要改名，也不要漏下其中一卷。**
+然后双击 `Merge-Parts-and-Verify.cmd`。脚本会检查两个分卷、合并出 `H3-Studio-Portable-x64.zip` 并核对 SHA256。校验通过后，右键 ZIP 选择“全部解压”，或使用 7-Zip 解压。**不要分别解压 `.001` 和 `.002`，不要改名，也不要漏下其中一卷。**
 
 详细说明：[下载、合并与解压](docs/下载与解压.md)
 
