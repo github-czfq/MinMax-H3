@@ -1,166 +1,100 @@
-# H3 Studio 便携版
+# MiniMax H3 Studio
 
-> 当前版本：`v0.5.0-beta.1` · Windows x64 解包即用 · **便携包中不含任何大模型**
+MiniMax H3 Studio 是面向 Windows 的独立本地视频制作应用，使用 Tauri 2、React/TypeScript、FastAPI 和裁剪后的 MiniMax H3 direct runtime。它不启动、不修改、也不依赖 ComfyUI、Gradio、WanGP `wgp.py` 或工作流 JSON。
 
-H3 Studio 是一个本地视频生成工作台，便携包已经整合桌面程序、Python 推理环境、CUDA 依赖、FFmpeg、本地后端、H3 推理引擎和内置导演 Skill。你只需完整解压软件，再让“模型”页面读取已有的 ComfyUI `models` 文件夹，就可以在不复制模型的情况下使用主模型、VAE、LoRA 和文本编码器。
+> 本项目不是 MiniMax 官方应用。应用包与便携包不分发模型权重；模型、第三方依赖和生成内容仍受各自许可证与适用法规约束。
 
-本仓库只发布干净的便携版内容和使用文档，不包含发布者的模型、项目、生成视频、任务记录、日志、缓存、外部模型路径或接口凭据。
+## 下载 Windows 便携版
 
-## 先看这 3 句话
-
-1. **不要在压缩包里直接运行。** 先下载全部分卷，合并并完整解压。
-2. **软件不带模型。** 第一次进入后必须在“模型”页面选择自己的 ComfyUI `models` 根目录。
-3. **“仅发现”不等于能生成。** 只有页面显示“当前组合可生成”或“当前组合已就绪”，并且依赖计入“H3 已识别”，才能提交任务。
-
-## 下载 `v0.5.0-beta.1`
-
-请打开仓库右侧的 **Releases**，进入 `v0.5.0-beta.1`，下载以下文件到同一个空文件夹：
+请在仓库右侧打开 **Releases**，进入最新的 Windows 发布并下载以下文件到同一个空文件夹：
 
 - `H3-Studio-Portable-x64.zip.001`
 - `H3-Studio-Portable-x64.zip.002`
 - `Merge-Parts-and-Verify.cmd`
-- Release 中的 `SHA256SUMS.txt`
+- `SHA256SUMS.txt`
 
-然后双击 `Merge-Parts-and-Verify.cmd`。脚本会检查两个分卷、合并出 `H3-Studio-Portable-x64.zip` 并核对 SHA256。校验通过后，右键 ZIP 选择“全部解压”，或使用 7-Zip 解压。**不要分别解压 `.001` 和 `.002`，不要改名，也不要漏下其中一卷。**
+双击 `Merge-Parts-and-Verify.cmd` 后，脚本会合并两个分卷并验证完整 ZIP 的 SHA256。校验通过后再解压 `H3-Studio-Portable-x64.zip`。不要分别解压分卷，也不要更改分卷文件名。
 
-详细说明：[下载、合并与解压](docs/下载与解压.md)
+## 当前能力
 
-## 运行要求
+- 五种生成模式：`t2v`、`first_frame`、`last_frame`、`first_last_frame`、`ref2va`。
+- Ref2VA 最多 9 图、3 视频、3 音频、合计 12 个素材；纯音频请求被拒绝。
+- 24fps 视频与 32kHz 立体声音频，4 到 15 秒，帧数遵循 `5 + 17*n`。
+- 主制作台固定为单图片 Ref2VA，并只显示 LoRA、LoRA 权重、步数、时长和分辨率；可选提示词助手只在用户明确点击时，根据一句指引生成可继续编辑的 H3 草稿。4/8/20 步是推荐起点，不再与 LoRA 选择强制联动。SM120 上先执行真实 SageAttention 2 内核探针，`auto` 不兼容时在生成前选择 SDPA，不会失败后整段重跑。
+- 模型页可只读注册任意本地模型根，例如 E 盘根目录下的 `modle` 文件夹；主模型、视频 VAE 和音频 VAE 可按项目显式选择，结构兼容的主模型/VAE 不要求使用固定文件名。
+- Kijai `video_vae_int8_convrot` 可作为带警告的实验候选主动选择。W4A8 主模型可以被扫描发现，但当前 direct WanGP/MMGP 运行时没有 W4A8 权重加载与卸载处理器，因此不会进入可选列表，也不能提交生成。
+- 多 NVIDIA GPU 机器可使用自动选择、物理 GPU 序号或 GPU UUID。设置保存后必须完整重启；当前是单后端进程、单任务、单卡执行，不会合并多卡显存或进行跨卡张量并行。
+- 项目、分镜、素材、队列、视频库、标签、评分、恢复中心和 `.h3proj` 导入导出。
+- SQLite WAL 持久化，退出时中断任务可恢复或重试。
+- OpenAI-compatible 导演接口可选；密钥保存在 Windows Credential Manager。
 
-- Windows 10/11 64 位。
-- 支持本地 CUDA 推理的 NVIDIA 显卡和较新的 NVIDIA 驱动。
-- 足够的显存、系统内存与磁盘空间。视频时长、分辨率、素材数量和模型组合都会改变资源需求。
-- Microsoft Edge WebView2 Runtime。多数 Windows 10/11 已经自带。
-- 一套与 H3 Studio 当前工作流匹配的 MiniMax H3 模型文件；可放在任何本地磁盘的 ComfyUI `models` 目录中。
+## 目录
 
-不需要单独安装 Python、CUDA Toolkit 或 FFmpeg。便携包不会回退使用电脑上其他位置的 Python 或 FFmpeg。
+| 目录 | 职责 |
+|---|---|
+| `app` | React 制作台、项目、视频库、模型、设置和诊断界面 |
+| `backend` | FastAPI、鉴权、数据库、项目库、任务队列和模型扫描 |
+| `engine` | H3 direct runtime、模型验证、采样、VAE 和 FFmpeg 封装 |
+| `desktop` | Tauri Windows 壳、sidecar 生命周期与发行数据根 |
+| `packaging` | 固定 Python/FFmpeg、安装器、便携包、模型包和发行验证 |
+| `config` | 固定模型规格与官方提示词 Skill 快照 |
+| `scripts` | 下载、基准、视频 QA 和代码台账工具 |
+| `docs` | 架构、API、数据、代码地图和发行手册 |
 
-## 第一次启动
+文档入口见 `docs/文档总览.md`。完整架构、目录、职责与代码行数见 `docs/二次开发/系统架构与二次开发指南.md`、`docs/二次开发/目录结构与代码统计.md` 和 `docs/二次开发/代码文件清单.csv`。
 
-1. 把整个便携包解压到普通本地目录。目录尽量只用常见中英文、数字和空格，并预留作品与缓存空间。
-2. 双击根目录的 `H3-Studio.exe`。备用入口是 `Start-H3-Studio.cmd`。
-3. 程序会同时打开一个详细日志窗口。**软件运行期间请保留这个窗口；关闭它会同时退出桌面程序和本地后端。**
-4. 首次页面会检查本地运行时、桌面环境、硬件和模型状态。阅读许可与适用地区说明，勾选确认后进入工作台。
-5. 模型显示“稍后配置”是正常的，因为公开便携包本来就不含模型。
+## 开发启动
 
-![首次启动：确认许可、适用地区和运行环境](assets/01-first-start.png)
-
-## 配置模型
-
-最省空间的方式是直接复用已有 ComfyUI 模型：
-
-1. 左侧点击“模型”。
-2. 添加模型来源目录，选择 **ComfyUI 的 `models` 根文件夹**，不要选择单个 `.safetensors` 文件。
-3. 点击“获取”或“快速扫描”。快速扫描会读取文件名、大小和必要结构，并缓存结果；扫描不使用 GPU，GPU 并不能加速磁盘遍历和大文件校验。
-4. 查看“当前制作组合”。只有状态变成“当前组合可生成”或“当前组合已就绪”，且所需文件计入“H3 已识别”，才算配置完成。
-5. “仅发现”表示文件出现在目录里，但尚未满足当前生成流程的精确要求。请核对文件名、字节大小、Safetensors 结构以及 Qwen 配套 JSON。完整 SHA256 校验会逐字节读取大模型，明显比快速扫描慢，只在排障或深度核验时执行。
-
-![模型页面：添加目录、扫描并检查当前组合](assets/04-models.png)
-
-软件原地读取外部模型，不会复制、移动或创建硬链接；在软件中移除目录记录也不会删除磁盘上的模型。模型可位于任意本地盘符，换电脑后重新选择新电脑上的目录即可。
-
-推荐目录形态：
-
-```text
-models\
-  diffusion_models\
-  vae\
-  loras\
-  text_encoders\
+```powershell
+$env:H3_STUDIO_PYTHON = (Resolve-Path .\.venv-h3\Scripts\python.exe).Path
+$env:CARGO_BUILD_JOBS = "2"
+cargo run --manifest-path desktop\Cargo.toml
 ```
 
-没有 ComfyUI 目录也没关系，可以使用便携包预留的 `data\models`，按同样四类目录手动放置。完整映射见：[模型目录配置](docs/模型目录配置.md)
+浏览器调试：
 
-## 从一张图片生成视频
-
-完成模型配置后，按下面流程做第一次测试：
-
-1. 左侧进入“制作台”，选择“图生视频”或需要多种素材时选择“多模态”。
-2. 点击“添加图片”，选择参考图。导入后应能看到缩略图；点击缩略图可以查看大图。
-3. 在“视频提示词”中写清主体、动作、镜头、环境、光线、对白和声音。短视频应尽量只安排一个主要动作和一个清晰的结尾。
-4. 也可以点击“提示词助手”，选择内置导演 Skill，在“动作或叙事指引”里用一句话说明需求，再点击助手内部的“生成”。生成的草稿会回填到提示词框，提交前仍可手工修改。
-5. 在右侧选择 LoRA、LoRA 权重、采样步数、时长和画面尺寸。首次建议使用界面提供的稳妥预设，再逐项调整。
-6. 确认顶部不再提示缺少当前模式依赖，然后点击“开始生成”。
-7. 任务会出现在生成队列中。完成后可在制作台“生成结果”或左侧“视频库”预览。
-
-![制作台：添加素材、填写提示词并设置生成参数](assets/02-workbench.png)
-
-![提示词助手：选择导演 Skill 并生成可编辑草稿](assets/03-prompt-assistant.png)
-
-完整的小白流程、提示词示例和不同模式说明见：[从图片到视频](docs/从图片到视频.md)
-
-## 视频在哪里
-
-便携版所有项目素材和成片都保存在软件根目录的 `outputs` 中，主要层级为：
-
-```text
-outputs\
-  projects\
-    <项目>\
-      shots\
-        <镜头>\
-          jobs\
-            <任务>\
-              final.mp4
+```powershell
+.\scripts\start-browser-backend.cmd
+pnpm --dir app dev --host 127.0.0.1 --port 1420
 ```
 
-日常使用建议从“视频库”预览、搜索和管理作品，不要在任务运行时手动移动正在写入的文件。刚解压的纯净包中视频库为空，这是正常状态。
+## 数据位置
 
-![视频库：完成后的作品会自动进入这里](assets/05-library.png)
+- 安装版状态：`%LOCALAPPDATA%\MiniMax H3 Studio`。
+- 安装版视频库：`%USERPROFILE%\Videos\MiniMax H3 Studio\Library`。
+- 便携版全部数据：`<portable-root>\data`，数据库路径使用可迁移 `storage_uri`。
+- 外部模型目录仅按用户配置只读扫描；不再内置默认值。目录可以位于任意本地磁盘，例如 E 盘根目录下的 `modle` 文件夹，软件不会复制或移动其中的模型。
 
-## 日志、显存与资源释放
+## Windows 发行
 
-- 启动时打开的日志窗口会显示后端启动、模型加载、LoRA、采样、VAE、FFmpeg 以及资源释放过程。
-- 持久日志位于 `data\logs`。排障时优先查看 `backend.stdout.log` 与 `backend.stderr.log`。
-- 便携模式在任务结束后会先释放单次任务张量，并在短暂空闲期后释放推理管线、MMGP 卸载状态和 CUDA 缓存。任务刚完成时看到显存尚未立刻降到桌面空闲值，不一定是泄漏。
-- 关闭日志窗口会退出桌面与本地后端，并完成最终资源清理。请等待进程退出后再移动目录或清理缓存。
-- `data\cache` 是可重建缓存。只有在软件完全退出后才清理；清理后下一次启动或生成可能暂时变慢。
+```powershell
+# NSIS 安装器，内含离线 WebView2、CPython 和 FFmpeg
+.\packaging\Build-Installer.ps1 -Force
 
-诊断页面可查看 GPU、运行时、模型、存储和服务状态；导出诊断信息用于反馈前，请先确认其中不含不愿分享的本机信息。
+# 可换盘符的便携包
+.\packaging\Build-Portable.ps1 -Force
 
-![诊断页面：检查运行环境、模型与日志状态](assets/06-diagnostics.png)
+# 只验证 Studio 默认完整 Ref2VA 模型包，不复制或压缩权重
+.\packaging\Build-ModelPackage.ps1 -ModelRoot D:\H3-Models -ManifestPath .\packaging\model-package.ref2va-parity.manifest.json -ManifestOnly
+```
 
-## 软件目录说明
+发布版缺少包内 Python 或 FFmpeg 时会直接阻止启动，绝不回退系统安装。详细构建输入、签名和干净机器验收流程见 `docs/发布与合规/Windows发布与打包.md`。
 
-| 路径 | 用途 | 是否建议手动改动 |
-| --- | --- | --- |
-| `H3-Studio.exe` | 推荐启动入口 | 否 |
-| `runtime`、`backend`、`engine` | 内置运行时、本地后端与推理引擎 | 否 |
-| `tools\ffmpeg` | 内置 FFmpeg/FFprobe | 否 |
-| `config`、`skills` | 产品配置、模型契约和导演 Skill | 否 |
-| `data\models` | 可选的包内模型目录，初始为空 | 可按分类放模型 |
-| `data\config`、`data\state` | 本机设置、模型目录记录、数据库 | 软件退出后备份 |
-| `data\logs`、`data\cache` | 日志和可重建缓存 | 软件退出后按需清理 |
-| `outputs` | 项目素材与生成成片 | 需要备份 |
+## 开发验证
 
-移动软件时必须移动整个文件夹，不能只复制 EXE。迁移到另一台电脑后，外部模型不会随软件搬走，需要在“模型”页面重新选择。
+```powershell
+.\.venv-h3\Scripts\python.exe -m pip install -e ".\backend[test]" -e ".\engine[test]"
+.\scripts\Test-H3.ps1 -Suite all
+pnpm --dir app test
+pnpm --dir app typecheck
+pnpm --dir app build
+cargo check --manifest-path desktop\Cargo.toml
+.\scripts\generate-code-inventory.ps1 -Check
+```
 
-## 常见问题
+Python 测试入口会用 CPython 3.11 分别启动 backend、engine 和 scripts 三个 pytest
+进程，并把临时目录放到 `%LOCALAPPDATA%\MiniMaxH3\pytest`，避免在项目根目录产生
+`.pytest-tmp-*` 或 `.pytest_cache`。单独收集 engine 测试可运行
+`.\scripts\Test-H3.ps1 -Suite engine -CollectOnly`。
 
-- **模型有数量但不能生成：** 看“H3 已识别”和“当前组合”，不要只看“扫描发现”总数。
-- **扫描很慢：** 优先使用快速扫描；完整 SHA256 必然受硬盘读取速度和模型总量影响，GPU 不会让它变快。
-- **导入图片后没有预览：** 先确认源文件仍存在且格式受支持，重新导入；仍失败时查看日志并在诊断页导出信息。
-- **任务完成但视频库为空：** 刷新视频库，确认当前项目和筛选条件，再查看 `outputs\projects` 是否有任务文件；不要把成片单独移走。
-- **生成时间和上次不同：** 冷启动、模型加载、LoRA 合并、分辨率、时长、步数、素材数量、显存卸载策略和磁盘速度都会影响耗时，不应把某次时间当成固定承诺。
-- **Windows 提示未知发布者：** 只从本仓库 Release 下载，先核对 SHA256；确认无误后在 Windows 提示中选择“更多信息”再运行。
-
-更完整的排查步骤见：[常见问题](docs/常见问题.md)
-
-## 文档导航
-
-- [下载、合并与解压](docs/下载与解压.md)
-- [模型目录配置](docs/模型目录配置.md)
-- [从图片到视频](docs/从图片到视频.md)
-- [常见问题](docs/常见问题.md)
-- [安全策略](SECURITY.md)
-
-## 隐私与发布边界
-
-- 本地视频生成不要求把大模型复制进软件包。
-- 导演接口和图片分析属于可选功能；只有用户主动配置相应服务并触发功能时才会使用远程服务。
-- API Key 只应填写在软件设置的密码输入框中，不要写进提示词、项目名、截图、日志或 GitHub Issue。
-- 分享便携目录前应清理 `data\config`、`data\state`、`data\logs`、`data\cache` 和 `outputs` 中的个人内容，并再次确认没有模型文件和外部绝对路径。普通用户不要直接把自己已经使用过的目录重新发布。
-
-## 许可与说明
-
-使用前请阅读便携包 `licenses` 目录中的 EULA、适用区域声明、MiniMax H3 模型许可及第三方许可。H3 Studio 是独立的本地集成项目，不是 MiniMax 官方应用。用户须自行确认模型、素材、人物肖像、音频、品牌与生成内容的授权及适用地区要求。
+官方提示词快照固定到 MiniMax-H3 提交 `8d8824efaf94586c0cc9ac7ad8d0723d4d6420ea`；推理基线固定到 WanGP 提交 `82d70aba1fba90f4abb3f410146594ac8aa28e60`。来源、SHA256 和许可证记录位于 `config`、`engine/h3_engine/vendor_wangp_h3` 与 `packaging`。

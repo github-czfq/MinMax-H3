@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "h3-personal-video-director",
+      "title": "个人视频导演",
+      "description": "根据项目目标、参考图片、素材职责和行业场景，规划并编写 MiniMax H3 视频提示词，覆盖广告、电商、餐饮、汽车、地产、文旅、教育、医疗健康、工业、金融、游戏、数字人、MV、社媒与连续短剧。",
+      "category": "director",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "t2v",
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Use the personal directing signature: believable motion, stable identity, restrained camera behavior, useful sound, mobile readability, exact supplied facts, and the relevant industry or short-drama constraints."
+    },
+    {
+      "id": "h3-commercial-video-director",
+      "title": "多行业商业视频",
+      "description": "面向广告、电商、餐饮、汽车、地产、文旅、教育、医疗健康、工业、金融、游戏和社媒内容，优先保证事实、产品与品牌信息准确。",
+      "category": "industry",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "t2v",
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Apply the relevant industry playbook. Protect supplied product, brand, location, technical, educational, medical, financial, and legal facts; create one readable commercial objective and do not invent claims."
+    },
+    {
+      "id": "h3-short-drama-showrunner",
+      "title": "短剧导演与连续性",
+      "description": "用于短剧选题、冲突节拍、对白场面、人物锁定、跨镜状态衔接、反转与集尾悬念。",
+      "category": "short-drama",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "t2v",
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Act as a short-drama showrunner. Preserve the character bible and continuity ledger, give the clip one concrete story job, fit dialogue to duration, and hand an exact closing state to the next shot."
+    },
+    {
+      "id": "h3-digital-human-mv-director",
+      "title": "数字人与 MV",
+      "description": "用于口播、对话、数字主持人、唱歌、MV 分段、音频区间、口型、表演节奏和人物连续性。",
+      "category": "performance",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "t2v",
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Apply the digital-human and MV workflow. Bind portrait identity, exact dialogue or lyrics, voice or song timing, natural mouth and gesture behavior, camera phrasing, and segment-to-segment pose continuity."
+    },
+    {
+      "id": "h3-multimodal-reference-director",
+      "title": "多模态参考编排",
+      "description": "为多图片、音频和视频素材分配人物、场景、动作、构图、风格、音色、节奏、编辑与续写职责，解决参考冲突。",
+      "category": "multimodal",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Build an explicit reference-role and preservation map. Keep identity, product, composition, motion, style, voice, rhythm, edit, and continuation sources separate and resolve conflicts before writing the prompt."
+    },
+    {
+      "id": "h3-render-iteration-director",
+      "title": "成片质检与迭代",
+      "description": "根据已有成片、目标和参考素材定位人物漂移、动作、镜头、连续性、产品文字与音画问题，并生成最小修改提示词。",
+      "category": "quality",
+      "entrypoint": "skills/h3-personal-video-director/SKILL.md",
+      "allowed_modes": [
+        "t2v",
+        "first_frame",
+        "last_frame",
+        "first_last_frame",
+        "ref2va"
+      ],
+      "offline_directive": "Review observable evidence first, identify the highest-impact defect, keep working elements unchanged, and produce the smallest prompt or reference-binding change that can fix the next render."
+    }
+  ]
+}

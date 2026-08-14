@@ -1,0 +1,21 @@
+bible_version: 1
+series_id: replace-me
+characters:
+  - id: lead
+    display_name: ""
+    immutable:
+      identity_reference: null
+      visible_traits: []
+      age_range: ""
+      body_type: ""
+      voice_reference: null
+      core_relationships: []
+    slow_state:
+      hairstyle: ""
+      wardrobe_version: ""
+      makeup: ""
+      injuries: []
+      carried_objects: []
+      known_information: []
+    allowed_changes: []
+    forbidden_changes: []

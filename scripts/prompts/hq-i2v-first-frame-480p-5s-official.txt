@@ -1,0 +1,10 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description:
+[Shot 1] Begin in exact visual continuity with <Picture 1>: an empty narrow city alley at night, centered one-point perspective, dark building facades, vertical neon signs, steady rain, and blue, magenta, and amber reflections across wet asphalt. Use one uninterrupted cinematic shot. The camera makes a very slow, stabilized dolly forward along the center of the alley while preserving the original architecture, sign placement, vanishing point, lighting direction, and empty-street mood. Rain remains fine and physically consistent; droplets strike puddles and create small expanding rings. A thin ribbon of steam begins drifting from a drain near the right curb after about 1.50 seconds, moving naturally across the warm amber light. Around 3.20 seconds, one distant red sign gives a brief soft flicker and immediately returns to its original brightness. Reflections shift subtly with the camera movement, with realistic parallax, controlled motion blur, deep shadow detail, stable geometry, no cut, no people entering, no text overlays or captions.
+
+overall_soundscape:
+Close synchronized rainfall on pavement and metal awnings, soft runoff through street drains, a quiet electrical neon hum, and very distant muted city traffic. The brief sign flicker at about 3.20 seconds has a subtle electrical buzz; clean spatial stereo, no clipping.
+
+non_diegetic_music:
+N/A

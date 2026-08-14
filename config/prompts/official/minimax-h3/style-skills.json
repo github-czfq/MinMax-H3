@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "MiniMax-AI/MiniMax-H3",
+    "commit": "8d8824efaf94586c0cc9ac7ad8d0723d4d6420ea",
+    "notice": "These entries are directing templates only and do not add model capabilities."
+  },
+  "skills": [
+    {
+      "id": "minimalist-product-ad-generator",
+      "title": "极简产品广告",
+      "upstream_path": "skills/minimalist-product-ad-generator/SKILL.md",
+      "sha256": "8132b5130029a94f8c1bb324a3f6132d2d205a5f6ccbcda8dd2abea6885bfb04",
+      "offline_directive": "Use restrained premium product staging, a readable hero silhouette, controlled material highlights, one clear camera move, and a concise visual payoff. Do not invent logos or unreadable product text."
+    },
+    {
+      "id": "3d-animation-short-generator",
+      "title": "3D 动画短片",
+      "upstream_path": "skills/3d-animation-short-generator/SKILL.md",
+      "sha256": "b4e5d60d3f4714ee20c051c432e685525ea4418cbab043117ea76ef7dfa70986",
+      "offline_directive": "Direct a coherent stylized 3D animated short with stable character proportions, readable staging, physically consistent motion, deliberate camera blocking, and a beginning-action-payoff beat within the requested duration."
+    },
+    {
+      "id": "papercraft-stop-motion-explainer",
+      "title": "纸艺定格解说",
+      "upstream_path": "skills/papercraft-stop-motion-explainer/SKILL.md",
+      "sha256": "1c3d0bcea6c1e295afe420d90f5b360e6335cb67ca5b38280bfe1ace5b7683e1",
+      "offline_directive": "Render the scene as tangible layered papercraft stop motion with visible fibers, handcrafted joints, stepped but intentional motion, consistent scale, and clear explanatory visual beats."
+    },
+    {
+      "id": "brand-promo-video-generator",
+      "title": "品牌宣传片",
+      "upstream_path": "skills/brand-promo-video-generator/SKILL.md",
+      "sha256": "8e2de2312dac86dc7d89e76cb6692cd51c1505718c6de89c8afddb771dd27462",
+      "offline_directive": "Build a compact brand film around one promise, one visual motif, disciplined color and lighting continuity, confident camera movement, and a clean end beat. Preserve supplied brand assets exactly."
+    },
+    {
+      "id": "music-video-subtitle-generator",
+      "title": "音乐视频与字幕",
+      "upstream_path": "skills/mv-subtitle-skill-confirmed/SKILL.md",
+      "sha256": "7a1f881f9a41edcec09263edd8e1dd4a945f1157454ce0255ac9789f6b989f33",
+      "offline_directive": "Plan rhythmic visual beats around the supplied music or lyrics, keep performers and lip motion stable, reserve uncluttered caption-safe areas, and leave final typography to deterministic post-production rather than generated in-frame text."
+    },
+    {
+      "id": "co-op-game-intro-generator",
+      "title": "合作游戏开场",
+      "upstream_path": "skills/co-op-game-intro-generator/SKILL.md",
+      "sha256": "c677ee5f7a5891f4100f376d21a3979eb206db90d3e725d1673ccca04283c4f9",
+      "offline_directive": "Stage a readable cooperative-game intro that establishes each player role, shared objective, spatial relationship, and synchronized action while preserving character silhouettes and game-world continuity."
+    },
+    {
+      "id": "paper-collage-explainer-generator",
+      "title": "纸张拼贴解说",
+      "upstream_path": "skills/paper-collage-explainer-generator/SKILL.md",
+      "sha256": "34adf36f57c95d0bad4284dda186d043278147154afd529714d34e8c48bd6ce8",
+      "offline_directive": "Use layered editorial paper collage, cut edges, printed textures, controlled parallax, and one concept per visual beat. Keep composition readable and motion purposeful rather than chaotic."
+    },
+    {
+      "id": "handdrawn-live-video-generator",
+      "title": "手绘实拍融合",
+      "upstream_path": "skills/handdrawn-live-video-generator/SKILL.md",
+      "sha256": "7cfca85281aa7238e7894e5fdb49e2d9b698ef7d31c258904c566b5d983b748a",
+      "offline_directive": "Blend live-action motion with stable hand-drawn marks that track surfaces and gestures, maintain line-style continuity, avoid covering faces, and make each drawn intervention support the action."
+    }
+  ]
+}

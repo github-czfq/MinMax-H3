@@ -1,0 +1,77 @@
+.vendor-src/
+.reference/
+.pnpm-store/
+node_modules/
+app/node_modules/
+app/dist/
+app/*.tsbuildinfo
+app/vite.config.js
+app/vite.config.d.ts
+desktop/target/
+desktop/gen/
+backend/.venv/
+.venv-h3/
+**/__pycache__/
+*.pyc
+backend/*.egg-info/
+engine/*.egg-info/
+engine/build/
+.pytest_cache/
+.pytest-tmp-*/
+/.audit-engine-*/
+/.pytest-local/
+/.pytest-runner-py311/
+/.race-temp/
+/.tmp-*/
+/.tmpframes/
+.ruff_cache/
+.deploy/
+.verify-runtime/
+data/*.db*
+data/*.sqlite*
+data/runtime/
+data/research/
+data/config/
+data/assets/
+data/outputs/
+data/pytest-*/
+data/vite*.log
+data/cache/
+data/logs/
+data/models/
+data/backups/
+data/state/
+data/qa/
+data/parity-frames/
+data/benchmarks/
+data/memory-probe/
+data/comfy-*.json
+data/comfy-history*.json
+data/parity-backend.cmd
+data/audit-*.log
+data/tmp-*
+outputs/
+projects/
+dist/
+docs/reports/
+archive/
+# The already-built portable package is kept locally and released separately.
+H3 minmax/runtime/
+H3 minmax/data/
+H3 minmax/outputs/
+H3 minmax/tools/ffmpeg/
+H3 minmax/H3-Studio.exe
+H3 minmax/*.zip
+H3 minmax/*.7z*
+H3 minmax/PACKAGE-MANIFEST.json
+H3 minmax/SBOM.cdx.json
+packaging/.cache/
+packaging/.runtime/
+packaging/.stage/
+packaging/.verify/
+*.exe
+*.whl
+*.safetensors
+!engine/h3_engine/assets/h3_silu_temb_grid.safetensors
+*.zip
+*.zip.sha256

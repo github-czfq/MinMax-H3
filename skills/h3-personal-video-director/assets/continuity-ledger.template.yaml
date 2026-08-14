@@ -1,0 +1,31 @@
+ledger_version: 1
+series_id: replace-me
+units:
+  - unit_id: S01E01-U01
+    previous_unit: null
+    location: ""
+    story_time: ""
+    weather: ""
+    lighting: ""
+    characters:
+      lead:
+        wardrobe_version: ""
+        pose: ""
+        gaze: ""
+        screen_position: ""
+        emotion: ""
+        injuries: []
+        held_props: []
+        known_information: []
+    props: []
+    audio_state:
+      active_speaker: null
+      source_audio_range: null
+      ambience: ""
+      music_energy: ""
+    closing_handoff:
+      pose: ""
+      gaze: ""
+      motion_direction: ""
+      prop_positions: []
+      unresolved_consequence: ""

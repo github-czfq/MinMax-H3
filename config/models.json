@@ -1,0 +1,306 @@
+{
+  "manifest_version": 2,
+  "product_version": "0.5.0-beta.1",
+  "official_source": {
+    "repository": "MiniMax-AI/MiniMax-H3",
+    "revision": "8d8824efaf94586c0cc9ac7ad8d0723d4d6420ea"
+  },
+  "runtime_source": {
+    "repository": "deepbeepmeep/Wan2GP",
+    "revision": "82d70aba1fba90f4abb3f410146594ac8aa28e60"
+  },
+  "model_source": {
+    "repository": "DeepBeepMeep/MiniMax-H3",
+    "revision": "fec7846aef352e58a1cfb699455e3d104281e68b",
+    "base_url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b"
+  },
+  "search_roots": {
+    "managed": "data\\models",
+    "external_roots_env": "H3_MODEL_ROOTS"
+  },
+  "download": {
+    "partial_suffix": ".part",
+    "chunk_bytes": 4194304,
+    "attempts": 20,
+    "endpoint_env": "HF_ENDPOINT",
+    "require_sha256": true
+  },
+  "default_pack_id": "h3-all-modes",
+  "packs": [
+    {
+      "id": "h3-all-modes",
+      "version": "fec7846a+d5bc686c+7167edf8",
+      "description": "All Studio modes with full Ref2VA INT8, pruned FL2VA INT8, NVFP4 Qwen/VAE, and all supported Turbo LoRAs",
+      "files": [
+        "ref2va_full_int8",
+        "fl2va_pruned_int8",
+        "video_vae",
+        "audio_vae",
+        "qwen_nvfp4",
+        "qwen_config",
+        "qwen_tokenizer",
+        "qwen_tokenizer_config",
+        "qwen_preprocessor_config",
+        "qwen_vocab",
+        "turbo_lightx2v_rank21",
+        "turbo_lightx2v_ref_rank20",
+        "turbo_ema_ckpt850",
+        "turbo_ckpt500"
+      ]
+    },
+    {
+      "id": "h3-pruned",
+      "version": "fec7846a",
+      "description": "Pruned INT8 FL2VA and Ref2VA runtime models with NVFP4 text encoder",
+      "files": [
+        "fl2va_pruned_int8",
+        "ref2va_pruned_int8",
+        "video_vae",
+        "audio_vae",
+        "qwen_nvfp4",
+        "qwen_config",
+        "qwen_tokenizer",
+        "qwen_tokenizer_config",
+        "qwen_preprocessor_config",
+        "qwen_vocab",
+        "turbo_ckpt500",
+        "turbo_ema_ckpt850",
+        "turbo_lightx2v_rank21"
+      ]
+    },
+    {
+      "id": "h3-ref2va-full-parity",
+      "version": "fec7846a+7167edf8",
+      "description": "Full Ref2VA INT8 Studio parity runtime with NVFP4 text encoder and the dedicated LightX2V Ref2V rank-20 LoRA",
+      "files": [
+        "ref2va_full_int8",
+        "video_vae",
+        "audio_vae",
+        "qwen_nvfp4",
+        "qwen_config",
+        "qwen_tokenizer",
+        "qwen_tokenizer_config",
+        "qwen_preprocessor_config",
+        "qwen_vocab",
+        "turbo_lightx2v_ref_rank20"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "fl2va_pruned_int8",
+      "kind": "diffusion_model",
+      "canonical_path": "MiniMax-H3-FL2VA-pruned_rank8_int8_convrot.safetensors",
+      "filename": "MiniMax-H3-FL2VA-pruned_rank8_int8_convrot.safetensors",
+      "aliases": ["minimax_h3_fl2va_pruned_int8_convrot.safetensors"],
+      "size": 21057674787,
+      "sha256": "30ff400f974b11a1ef13d216c5d9f6439a9c10322a3988b0374a39672ce286f0",
+      "alternate_artifacts": [
+        {
+          "size": 20970379616,
+          "sha256": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a"
+        }
+      ],
+      "required_by": ["t2v", "first_frame", "last_frame", "first_last_frame"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-FL2VA-pruned_rank8_int8_convrot.safetensors"
+    },
+    {
+      "id": "ref2va_pruned_int8",
+      "kind": "diffusion_model",
+      "canonical_path": "MiniMax-H3-Ref2VA-pruned_rank8_int8_convrot.safetensors",
+      "filename": "MiniMax-H3-Ref2VA-pruned_rank8_int8_convrot.safetensors",
+      "aliases": ["minimax_h3_ref2va_pruned_int8_convrot.safetensors"],
+      "size": 21057674788,
+      "sha256": "e09db861c48d13560222948b4e38082bc21b1b7d4ddcaed9c865bf9c3233898c",
+      "alternate_artifacts": [
+        {
+          "size": 20970379616,
+          "sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779"
+        }
+      ],
+      "required_by": ["ref2va"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-Ref2VA-pruned_rank8_int8_convrot.safetensors"
+    },
+    {
+      "id": "fl2va_full_int8",
+      "kind": "diffusion_model",
+      "canonical_path": "MiniMax-H3-FL2VA_int8_convrot.safetensors",
+      "filename": "MiniMax-H3-FL2VA_int8_convrot.safetensors",
+      "aliases": ["minimax_h3_fl2va_int8_convrot.safetensors"],
+      "size": 34038903007,
+      "sha256": "83a36b67776962f44087f2f7c12d95791393f3cce1ef898efc90405216e7b0c0",
+      "alternate_artifacts": [
+        {
+          "size": 34038892334,
+          "sha256": "7ad4c73e6e378b822ffd1629f27f632d3787d95f5e468e3af958f98c58df96a5"
+        }
+      ],
+      "required_by": ["fl2va_full"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-FL2VA_int8_convrot.safetensors"
+    },
+    {
+      "id": "ref2va_full_int8",
+      "kind": "diffusion_model",
+      "canonical_path": "MiniMax-H3-Ref2VA_int8_convrot.safetensors",
+      "filename": "MiniMax-H3-Ref2VA_int8_convrot.safetensors",
+      "aliases": ["minimax_h3_ref2va_int8_convrot.safetensors"],
+      "size": 34038903008,
+      "sha256": "d9ba725b2920bb5ffb4ab8e2514f77264df59a5f05513613513f6fb5d9d6f749",
+      "alternate_artifacts": [
+        {
+          "size": 34038894550,
+          "sha256": "9eef934046a0671bc8a5daf87100705e1478419c574cfde70c50fbe6885f76a9"
+        }
+      ],
+      "required_by": ["studio_ref2va", "ref2va_full"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-Ref2VA_int8_convrot.safetensors"
+    },
+    {
+      "id": "video_vae",
+      "kind": "vae",
+      "canonical_path": "MiniMax-H3-video_vae_fp16.safetensors",
+      "filename": "MiniMax-H3-video_vae_fp16.safetensors",
+      "aliases": ["minimax_h3_video_vae_fp16.safetensors"],
+      "size": 5207806512,
+      "sha256": "455010492bb59a9cc7b8f1ee23905b22a10079f89490adbf820a1728efcaea6b",
+      "alternate_artifacts": [
+        {
+          "size": 5207808496,
+          "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+        }
+      ],
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-video_vae_fp16.safetensors"
+    },
+    {
+      "id": "audio_vae",
+      "kind": "vae",
+      "canonical_path": "MiniMax-H3-audio_vae_fp32.safetensors",
+      "filename": "MiniMax-H3-audio_vae_fp32.safetensors",
+      "aliases": ["minimax_h3_audio_vae_fp32.safetensors"],
+      "size": 605429308,
+      "sha256": "37dddc2f3e6d5d5139d823d5ea283bbf304dadcb885b1ccda818aa13dade5ea2",
+      "alternate_artifacts": [
+        {
+          "size": 605254808,
+          "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
+        }
+      ],
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/MiniMax-H3-audio_vae_fp32.safetensors"
+    },
+    {
+      "id": "qwen_nvfp4",
+      "kind": "text_encoder",
+      "canonical_path": "Qwen3-VL-32B-Instruct/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "filename": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "aliases": ["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"],
+      "size": 15687142551,
+      "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    }
+  ],
+  "auxiliary": [
+    {
+      "id": "qwen_config",
+      "kind": "text_encoder_config",
+      "canonical_path": "Qwen3-VL-32B-Instruct/config.json",
+      "size": 1474,
+      "sha256": "d2dd0c60d01b9e195d9447c52da61c7302d28828524914c044d9c6e1b81d0427",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/config.json"
+    },
+    {
+      "id": "qwen_tokenizer",
+      "kind": "text_encoder_config",
+      "canonical_path": "Qwen3-VL-32B-Instruct/tokenizer.json",
+      "size": 7032403,
+      "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/tokenizer.json"
+    },
+    {
+      "id": "qwen_tokenizer_config",
+      "kind": "text_encoder_config",
+      "canonical_path": "Qwen3-VL-32B-Instruct/tokenizer_config.json",
+      "size": 11004,
+      "sha256": "0a05d1d0c5b7205132d3815dbb5c3e9912c926a00e0bbf32f67f7afaaa200542",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/tokenizer_config.json"
+    },
+    {
+      "id": "qwen_preprocessor_config",
+      "kind": "text_encoder_config",
+      "canonical_path": "Qwen3-VL-32B-Instruct/preprocessor_config.json",
+      "size": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/preprocessor_config.json"
+    },
+    {
+      "id": "qwen_vocab",
+      "kind": "text_encoder_config",
+      "canonical_path": "Qwen3-VL-32B-Instruct/vocab.json",
+      "size": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "required_by": ["all"],
+      "url": "https://huggingface.co/DeepBeepMeep/MiniMax-H3/resolve/fec7846aef352e58a1cfb699455e3d104281e68b/Qwen3-VL-32B-Instruct/vocab.json"
+    }
+  ],
+  "accelerators": [
+    {
+      "id": "turbo_ckpt500",
+      "kind": "turbo_lora",
+      "canonical_path": "loras/minimax_h3_turbo_4step_ckpt500.safetensors",
+      "size": 779849872,
+      "sha256": "82d0acff583b04ad9a4238a7440b584b56094bfb7c4fdb2981f67c7a4784b62d",
+      "required_by": ["turbo_quality"],
+      "source_repository": "Larryvrh/ComfyUI-MiniMax-H3-Turbo",
+      "source_revision": "c842a8f9a4043d7a8d0c0b495e20417fa10e5d62",
+      "url": "https://huggingface.co/Larryvrh/MiniMax-H3-Turbo-Lora/resolve/c842a8f9a4043d7a8d0c0b495e20417fa10e5d62/minimax_h3_turbo_4step_ckpt500.safetensors"
+    },
+    {
+      "id": "turbo_ema_ckpt850",
+      "kind": "turbo_lora",
+      "canonical_path": "loras/minimax_h3_turbo_4step_ema_ckpt850.safetensors",
+      "size": 779849816,
+      "sha256": "5a6eeba171cf183020a4ad48774bb2968f29f8168afd6ec17a04987f3528b4ea",
+      "required_by": ["turbo_fast"],
+      "source_repository": "Larryvrh/MiniMax-H3-Turbo-Lora",
+      "source_revision": "7a44622816e16032cb0b6d044d8820da39a1dfdc",
+      "url": "https://huggingface.co/Larryvrh/MiniMax-H3-Turbo-Lora/resolve/7a44622816e16032cb0b6d044d8820da39a1dfdc/minimax_h3_turbo_4step_ema_ckpt850.safetensors"
+    },
+    {
+      "id": "turbo_lightx2v_rank21",
+      "kind": "turbo_lora",
+      "canonical_path": "loras/minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy_resized_avg_rank_21_bf16.safetensors",
+      "size": 314878200,
+      "sha256": "3a069f26fbc33f377a60dc72dd9e15f2aa42aa1d1b44915fded835716672dd36",
+      "required_by": ["turbo_fast"],
+      "source_repository": "Kijai/MiniMax-H3_comfy",
+      "source_revision": "d5bc686ca41f22f03d26c707fffeab1d6c9ffa34",
+      "source_model_repository": "lightx2v/Minimax-h3-Turbo",
+      "source_model_revision": "b65e359c0d128b3c5e08e0f5bf2791b794378588",
+      "recommended_strength": 0.75,
+      "supported_modes": ["t2v", "first_frame", "last_frame", "first_last_frame", "ref2va"],
+      "ref2va_requires": "comfyui_compat",
+      "url": "https://huggingface.co/Kijai/MiniMax-H3_comfy/resolve/d5bc686ca41f22f03d26c707fffeab1d6c9ffa34/loras/minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy_resized_avg_rank_21_bf16.safetensors"
+    },
+    {
+      "id": "turbo_lightx2v_ref_rank20",
+      "kind": "turbo_lora",
+      "canonical_path": "loras/minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors",
+      "size": 306731560,
+      "sha256": "9ea3bd3a6aac22994153e294cf1ecab0a8766fc0f8d056ace645a01d1a6a4daf",
+      "required_by": ["turbo_fast"],
+      "source_repository": "Kijai/MiniMax-H3_comfy",
+      "source_revision": "7167edf89070b17177befb072f540ab368dfb91a",
+      "source_model_repository": "lightx2v/Minimax-h3-Turbo",
+      "recommended_strength": 0.75,
+      "supported_modes": ["ref2va"],
+      "ref2va_requires": "comfyui_compat",
+      "url": "https://huggingface.co/Kijai/MiniMax-H3_comfy/resolve/7167edf89070b17177befb072f540ab368dfb91a/loras/minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors"
+    }
+  ]
+}

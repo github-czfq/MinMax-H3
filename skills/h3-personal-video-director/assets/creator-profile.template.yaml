@@ -1,0 +1,31 @@
+profile_version: 1
+name: personal-default
+visual_defaults:
+  realism: believable
+  camera: restrained
+  motion: physically_coherent
+  contrast: controlled
+  mobile_readability: true
+story_defaults:
+  dominant_actions_per_clip: 1
+  emotional_turns_per_clip: 1
+  readable_final_beat: true
+sound_defaults:
+  ambience_first: true
+  physical_sound: synchronized
+  music_requires_purpose: true
+preserve:
+  - supplied_faces
+  - products
+  - wardrobe
+  - logos
+  - exact_copy
+  - architecture
+avoid:
+  - unexplained_cuts
+  - excessive_push_ins
+  - random_slow_motion
+  - identity_drift
+  - fake_product_text
+  - costume_changes
+  - background_discontinuity

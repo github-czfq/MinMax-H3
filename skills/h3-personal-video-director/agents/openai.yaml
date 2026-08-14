@@ -1,0 +1,4 @@
+interface:
+  display_name: "H3 Personal Video Director"
+  short_description: "Direct multi-industry H3 videos and short dramas."
+  default_prompt: "Use $h3-personal-video-director to turn my brief and references into a production-ready H3 video plan and prompt."

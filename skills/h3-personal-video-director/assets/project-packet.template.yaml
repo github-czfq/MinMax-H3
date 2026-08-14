@@ -1,0 +1,25 @@
+packet_version: 1
+project_id: replace-me
+objective: ""
+audience: ""
+platform: ""
+mode: t2v
+format:
+  duration_seconds: 5
+  aspect_ratio: "9:16"
+  resolution: "544x960"
+facts:
+  must_keep: []
+  exact_copy: []
+  prohibited_claims: []
+creative:
+  tone: []
+  visual_style: []
+  must_have: []
+  avoid: []
+references: []
+deliverables:
+  prompt_only: true
+  production_pack: false
+  series_pack: false
+continuity_scope: null
