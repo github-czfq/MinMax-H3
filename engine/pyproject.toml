@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h3-studio-engine"
+version = "0.4.0"
+description = "Direct MiniMax H3 runtime with an audited WanGP inference subset"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["h3_engine*"]
+
+[tool.setuptools.package-data]
+"h3_engine.vendor_wangp_h3" = ["*.txt", "*.json", ".h3-studio-wangp-commit", "README.md"]
+"h3_engine" = ["assets/*.safetensors", "third_party/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

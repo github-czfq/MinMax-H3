@@ -1,0 +1,57 @@
+MiniMax H3 Studio - Third Party Notices
+========================================
+
+MiniMax H3 Studio is an independent local integration application. It is not
+an official MiniMax product. Application packages do not include model
+weights.
+
+MiniMax H3
+----------
+Project: https://github.com/MiniMax-AI/MiniMax-H3
+Prompt-writing snapshot commit:
+8d8824efaf94586c0cc9ac7ad8d0723d4d6420ea
+The model license is included separately as MiniMax-H3-LICENSE.txt.
+
+WanGP / Wan2GP
+--------------
+Project: https://github.com/deepbeepmeep/Wan2GP
+Pinned direct-runtime baseline commit:
+82d70aba1fba90f4abb3f410146594ac8aa28e60
+The engine contains an audited headless subset and local adapter patches. It
+does not include WanGP's Gradio application, wgp.py or shared.api. The WanGP
+license is included separately as WanGP-LICENSE.txt.
+
+MiniMax H3 Turbo adapter code
+-----------------------------
+AdaLN compensation logic is adapted from the Apache-2.0 project
+Larryvrh/ComfyUI-MiniMax-H3-Turbo at audited commit
+96cc1ddc001617da132dd73f31cd43666bf1d8d4. Its notice and license are also
+present under the engine third_party directory. Turbo weight files remain
+separate downloads and are not included in application packages.
+
+LightX2V rank-21 adapter
+------------------------
+The separate model package contains the BF16 LightX2V rank-21 adapter as a
+Kijai conversion from Kijai/MiniMax-H3_comfy at revision
+d5bc686ca41f22f03d26c707fffeab1d6c9ffa34. The upstream model source is
+ModelTC/LightX2V at revision
+b65e359c0d128b3c5e08e0f5bf2791b794378588. LightX2V code is Apache-2.0;
+the converted weight artifact remains subject to the upstream model and
+conversion repository terms. The adapter is excluded from application
+installers and portable archives, but is present in the separately verified
+model package with its pinned SHA256.
+
+CPython
+-------
+The embedded CPython 3.11.14 distribution includes CPython-LICENSE.txt.
+
+FFmpeg
+------
+FFmpeg is distributed under the license terms supplied by the selected binary
+build. The corresponding file is included as FFmpeg-LICENSE.txt.
+
+Python, Rust and frontend packages
+----------------------------------
+Package-specific licenses found in Python wheel metadata are collected under
+python-packages/. The release SBOM records Python, Cargo and frontend package
+versions. Absence of a copied notice does not change an upstream license.

@@ -1,0 +1,8 @@
+integrated_multimodal_description:
+[Shot 1] A single continuous photorealistic cinematic shot of a white stone lighthouse on a rugged basalt headland at dawn. The camera starts just above dew-covered dune grass and makes a slow, steady push forward toward the lighthouse, preserving a level horizon and realistic scale. Cool blue sea haze gradually catches the first warm sunlight. Wind bends the foreground grass in coherent waves while the lighthouse remains solid and sharply structured. At about 2.80 seconds, one large ocean swell strikes the rocks below the tower; white spray rises naturally, catches the backlight, and falls back as fine mist. Smaller waves continue rolling in with physically plausible foam and reflections. Fine detail in wet rock, weathered stone, grass, airborne droplets, and distant clouds; natural cinematic contrast, restrained teal-and-gold color separation, realistic motion blur, stable geometry, no cut, no time-lapse, no titles or captions.
+
+overall_soundscape:
+Synchronized coastal ambience: steady wind moving through dune grass, layered surf below the cliff, and one stronger wave impact at about 2.80 seconds followed by falling spray and retreating foam. Very faint distant seabirds and a low lighthouse mechanism hum remain spatially behind the wind; clean stereo perspective with no clipping.
+
+non_diegetic_music:
+N/A

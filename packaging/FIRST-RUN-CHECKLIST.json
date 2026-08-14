@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "release": "0.5.0-beta.1",
+  "required": true,
+  "items": [
+    {
+      "id": "eula",
+      "resource": "licenses/EULA.txt",
+      "required": true
+    },
+    {
+      "id": "region",
+      "resource": "licenses/APPLICABLE-REGION-NOTICE.txt",
+      "required": true
+    },
+    {
+      "id": "model-license",
+      "resource": "licenses/MiniMax-H3-LICENSE.txt",
+      "required": true
+    }
+  ],
+  "persistence": {
+    "installed": "%LOCALAPPDATA%/MiniMax H3 Studio/config/acceptance.json",
+    "portable": "data/config/acceptance.json"
+  }
+}

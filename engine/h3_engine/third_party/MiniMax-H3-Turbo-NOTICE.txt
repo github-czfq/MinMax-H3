@@ -1,0 +1,28 @@
+MiniMax H3 Turbo integration
+
+Source project: https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo
+Reviewed source commit: 96cc1ddc001617da132dd73f31cd43666bf1d8d4
+License: Apache License 2.0 (see MiniMax-H3-Turbo-LICENSE.txt)
+
+H3 Studio adapts the source project's pruned-checkpoint AdaLN compensation and
+time-embedding grid for a direct WanGP/MMGP runtime. It does not include or
+depend on ComfyUI. The sampler itself is not copied: WanGP's released H3
+pipeline already advances video shift 12 and audio shift 3 on separate clocks.
+
+Bundled data asset:
+  assets/h3_silu_temb_grid.safetensors
+  SHA256 30eb3c2cc7fb6b470d9717ff840d359313ac27cd64b705e32da1baa10f72d6a8
+
+Turbo LoRA checkpoints expected at runtime:
+  minimax_h3_turbo_4step_ema_ckpt850.safetensors
+  Hugging Face repository commit 7a44622816e16032cb0b6d044d8820da39a1dfdc
+  SHA256 5a6eeba171cf183020a4ad48774bb2968f29f8168afd6ec17a04987f3528b4ea
+  Preferred four-step EMA checkpoint.
+
+  minimax_h3_turbo_4step_ckpt500.safetensors
+  Hugging Face repository commit c842a8f9a4043d7a8d0c0b495e20417fa10e5d62
+  SHA256 82d0acff583b04ad9a4238a7440b584b56094bfb7c4fdb2981f67c7a4784b62d
+
+User-supplied non-EMA T8 ckpt850 files remain supported only as a fallback.
+They can over-sharpen skin and introduce high-frequency grain; H3 Studio records
+this fallback in preflight warnings and output fingerprints.

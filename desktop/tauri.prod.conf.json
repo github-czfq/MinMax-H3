@@ -1,0 +1,9 @@
+{
+  "build": {
+    "devUrl": null,
+    "beforeBuildCommand": "pnpm --dir app build"
+  },
+  "bundle": {
+    "active": false
+  }
+}

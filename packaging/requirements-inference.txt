@@ -1,0 +1,4 @@
+# The engine lock file is the single source of truth for CUDA and H3 runtime
+# dependencies. Keep this indirection instead of duplicating its pins here.
+-r ../engine/requirements-runtime.txt
+

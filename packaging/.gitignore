@@ -1,0 +1,11 @@
+.cache/
+.runtime/
+.stage/
+.install-stage/
+.installer-build/
+.model-stage/
+.portable-verify/
+.test-runtime/
+.tools/
+__pycache__/
+*.pyc

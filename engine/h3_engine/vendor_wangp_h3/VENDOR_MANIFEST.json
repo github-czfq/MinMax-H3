@@ -1,0 +1,42 @@
+{
+  "name": "WanGP MiniMax H3 direct runtime subset",
+  "repository": "https://github.com/deepbeepmeep/Wan2GP",
+  "commit": "82d70aba1fba90f4abb3f410146594ac8aa28e60",
+  "vendored_on": "2026-08-06",
+  "policy": "H3 inference whitelist only; no application API, web UI, Gradio, ComfyUI, plugins, or wgp.py",
+  "local_patches": [
+    {
+      "id": "h3-studio-ref3",
+      "file": "models/minimax_h3/pipeline.py",
+      "summary": "Add explicit third video/audio reference inputs while retaining the official 9 image, 3 video, 3 audio, 12 file limits."
+    },
+    {
+      "id": "h3-studio-quant-handlers",
+      "files": [
+        "shared/qtypes/int8_convrot.py",
+        "shared/qtypes/nvfp4.py"
+      ],
+      "summary": "Register only the INT8 ConvRot and NVFP4 handlers required by the pinned H3 checkpoints; the NVFP4 handler has no Comfy-specific runtime dependency."
+    },
+    {
+      "id": "h3-studio-configurable-vae-tiling",
+      "file": "models/minimax_h3/pipeline.py",
+      "summary": "Honor the direct runtime's validated VAE tile size while retaining the 256 baseline."
+    },
+    {
+      "id": "h3-studio-lightweight-step-callback",
+      "file": "models/minimax_h3/pipeline.py",
+      "summary": "Reduce finite-value validation on the GPU and pass only a scalar status to the direct runtime instead of copying the full video latent to CPU after every denoising step."
+    },
+    {
+      "id": "h3-studio-comfy-conditioning-parity",
+      "file": "models/minimax_h3/pipeline.py",
+      "summary": "In ComfyUI compatibility mode, encode visual conditions from the posterior mean and isolate condition augmentation randomness from the target video/audio seed stream."
+    },
+    {
+      "id": "h3-studio-sm120-fp16-pv",
+      "file": "shared/sage2_core.py",
+      "summary": "Select the Blackwell sm120 PV kernel through the shared version-aware policy: explicit FP16/FP8 overrides win, SageAttention 2.2.0 post6 or newer defaults to FP8, and older or unknown builds stay conservative behind a real kernel probe."
+    }
+  ]
+}

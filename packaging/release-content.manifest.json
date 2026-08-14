@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "allowedRuntimeAssets": [
+    {
+      "path": "engine/h3_engine/assets/h3_silu_temb_grid.safetensors",
+      "bytes": 5510600,
+      "sha256": "30eb3c2cc7fb6b470d9717ff840d359313ac27cd64b705e32da1baa10f72d6a8",
+      "purpose": "MiniMax H3 Turbo AdaLN time-embedding grid"
+    }
+  ],
+  "alwaysForbiddenWeightExtensions": [
+    ".safetensors",
+    ".ckpt",
+    ".gguf",
+    ".onnx",
+    ".tflite",
+    ".pb",
+    ".h5",
+    ".keras",
+    ".engine",
+    ".weights"
+  ],
+  "genericWeightExtensions": [
+    ".pt",
+    ".pth",
+    ".bin",
+    ".npy",
+    ".npz"
+  ],
+  "genericWeightSizeThreshold": 64000000
+}

@@ -1,0 +1,43 @@
+{
+  "officialCommit": "8d8824efaf94586c0cc9ac7ad8d0723d4d6420ea",
+  "navigation": [
+    { "id": "studio", "label": "制作台" },
+    { "id": "projects", "label": "项目" },
+    { "id": "library", "label": "视频库" },
+    { "id": "models", "label": "模型" },
+    { "id": "settings", "label": "设置" },
+    { "id": "diagnostics", "label": "诊断" }
+  ],
+  "modes": [
+    { "id": "t2v", "label": "文生视频", "shortLabel": "文生", "description": "文字、声音与镜头联合生成" },
+    { "id": "first_frame", "label": "首帧图生视频", "shortLabel": "首帧", "description": "锁定视频起始构图与人物" },
+    { "id": "last_frame", "label": "尾帧图生视频", "shortLabel": "尾帧", "description": "向指定结尾画面自然收束" },
+    { "id": "first_last_frame", "label": "首尾帧视频", "shortLabel": "首尾帧", "description": "在两个关键帧之间生成连续运动" },
+    { "id": "ref2va", "label": "多模态 Ref2VA", "shortLabel": "多模态", "description": "图片、视频和音频联合参考" }
+  ],
+  "assetRoles": [
+    { "id": "subject", "label": "人物 / 主体" },
+    { "id": "scene", "label": "场景" },
+    { "id": "wardrobe", "label": "服装" },
+    { "id": "action", "label": "动作" },
+    { "id": "style", "label": "风格" },
+    { "id": "composition", "label": "构图" },
+    { "id": "camera", "label": "运镜" },
+    { "id": "edit", "label": "编辑源" },
+    { "id": "continuation", "label": "续写源" },
+    { "id": "voice", "label": "音色" },
+    { "id": "rhythm", "label": "节奏" },
+    { "id": "original_audio", "label": "原声复用" }
+  ],
+  "styleSkills": [
+    { "id": "official-base", "label": "官方基础 H3" },
+    { "id": "minimalist-product-ad-generator", "label": "极简产品广告" },
+    { "id": "3d-animation-short-generator", "label": "3D 动画短片" },
+    { "id": "papercraft-stop-motion-explainer", "label": "纸艺定格讲解" },
+    { "id": "brand-promo-video-generator", "label": "品牌宣传片" },
+    { "id": "music-video-subtitle-generator", "label": "音乐视频字幕" },
+    { "id": "co-op-game-intro-generator", "label": "合作游戏开场" },
+    { "id": "paper-collage-explainer-generator", "label": "纸质拼贴讲解" },
+    { "id": "handdrawn-live-video-generator", "label": "手绘实拍融合" }
+  ]
+}

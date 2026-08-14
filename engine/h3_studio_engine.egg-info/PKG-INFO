@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: h3-studio-engine
+Version: 0.3.0
+Summary: Direct MiniMax H3 runtime with an audited WanGP inference subset
+Requires-Python: <3.12,>=3.11
+Provides-Extra: test
+Requires-Dist: pytest>=8.0; extra == "test"
